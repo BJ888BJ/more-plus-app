@@ -1067,6 +1067,15 @@ footer a:hover{color:var(--lav)}
   .plr-flow{gap:4px;padding:12px 14px 0}
   .plr-flow .fp{font-size:10px;padding:4px 8px}
 }
+/* phone header: one row for the mark and icons, one row for the five links (it was stacking to four rows and covering the page top) */
+@media(max-width:720px){
+  .wm-solve{display:none}
+  .nav-links{flex-wrap:nowrap;justify-content:space-between;gap:0 8px}
+}
+@media(max-width:480px){
+  .nav-links a{font-size:12.5px}
+  .nav-links a::before{display:none}
+}
 /* the show title stays readable over a bright frame */
 .plr-scrim{background:linear-gradient(180deg,rgba(10,6,18,.58),transparent 36%,rgba(10,6,18,.35) 78%,rgba(10,6,18,.85))}
 </style>

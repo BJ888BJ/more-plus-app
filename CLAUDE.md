@@ -21,7 +21,7 @@ _Last updated 10 Dec 2026 — the 16 November prototype build went live in place
 2. The play button on the home carousel opens that show's player (`cfPlay`) — it used to show a "coming to the live build" toast.
 3. 16 products and their references removed; saved state pointing at a removed product is dropped on load (`ensure()`).
 4. `noindex`, canonical and link-preview tags added to `<head>`.
-5. Phone layout: the product card in the player is a slim bar under 640 px (it was clipped), the Watch → Understand → Shop → Prove row fits one line, the partner dashboard stacks under 820 px.
+5. Phone layout: the header is one row for the mark and icons plus one row for the five links (the hover-only "Solve" label was forcing it to four rows, 160 px tall, over the page top); the product card in the player is a slim bar under 640 px (it was clipped); the Watch → Understand → Shop → Prove row fits one line; the partner dashboard stacks under 820 px. All of it sits in one block at the end of the `<style>`, headed "10 Dec — phone parity".
 6. Player timestamps past a minute read `1:17` (was `0:77`); slightly stronger top scrim so the show title reads over bright frames.
 
 The edit is scripted: `transform.py` in `~/Claude/Projects/More+/_site-build/` rebuilds this `index.html` from the 16 Nov Drive file.
