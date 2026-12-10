@@ -4,7 +4,7 @@ _Last updated 10 Dec 2026 — the 16 November prototype build went live in place
 
 ## Read this first — what is live (10 Dec 2026)
 
-**`main` and https://more-plus-app.onrender.com now carry the 16 Nov 2026 prototype build**, taken from the Drive working copy (`CORP - More+/MORE+ App (Rebuild)/index.html`, 16 Nov) with the changes below. Bridget chose this on 10 Dec for an investor pitch: it is the build with the Shop-the-Show player, 25 shows, and "The Edit" covers on Breakthroughs, and it matches the screens in the December decks.
+**`main` and https://more-plus-app.onrender.com now carry the 16 Nov 2026 prototype build**, taken from the Drive working copy (`CORP - More+/MORE+ App (Rebuild)/index.html`, 16 Nov) with the changes below. Bridget chose this on 10 Dec for an investor pitch: it is the build with the Shop-the-Show player, 25 shows and "The Edit" covers on Breakthroughs.
 
 **The October "MORE+ Verified" build is not lost.** It is commit `ea3a483`, tagged `live-2026-10-07`. To put it back: `git revert <the 10 Dec commit>` and push, or redeploy that commit from the Render dashboard. Everything from "What this is" downwards in this file describes that October build (schemas, the 48 verified listings, its asset names) — keep it for when work returns to the verified data.
 
@@ -25,6 +25,8 @@ _Last updated 10 Dec 2026 — the 16 November prototype build went live in place
 6. Player timestamps past a minute read `1:17` (was `0:77`); slightly stronger top scrim so the show title reads over bright frames.
 
 The edit is scripted: `transform.py` in `~/Claude/Projects/More+/_site-build/` rebuilds this `index.html` from the 16 Nov Drive file.
+
+**After a push, the bare link can lag.** Render's CDN keeps `/` for up to five minutes (`s-maxage=300`). To see a new deploy at once, open `/index.html` or add `?v=2`; the bare link follows within five minutes. Pushes from a Claude cloud session are refused for this repo (the Claude GitHub App is not installed on BJ888BJ) — on 10 Dec the commits went to the Mac clone as git bundles in `_site-build/` and were pushed from there.
 
 ### Two builds — decide before the next change
 The Drive copy and this repo drifted apart between 7 Oct and 10 Dec because the 16 Nov rebuild was done in Drive and never pushed. **Edit here and push; treat the Drive folder as an archive.** The open product question is how to bring the October verified data (real study links, corrected brands, no invented numbers) into this build's interface.
