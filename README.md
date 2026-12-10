@@ -2,6 +2,8 @@
 
 The live site for **MORE+ — the trusted decision network for women's health**. Static, single-page, no build step.
 
+> **10 Dec 2026:** `main` now serves the 16 Nov prototype build (Shop-the-Show player, sample data, `noindex`). The October verified build described below is tagged `live-2026-10-07`. See `CLAUDE.md` for what is live and how to switch back.
+
 - `index.html` — the whole site (HTML + CSS + JS). In-memory router: `home, shelf-browse, results, shows, breakthroughs, article, standard, participate`.
 - `assets/` — show key art (`show-<slug>.jpg` 16:9 + `show-<slug>-v.jpg` 2:3), episode art (`ep-<slug>.jpg`), preview loops (`*.mp4`), product stills (`prod-<id>.jpg`, rendered by the MORE+ Production Studio), favicons, wordmark.
 - `og-image.png` — social preview.

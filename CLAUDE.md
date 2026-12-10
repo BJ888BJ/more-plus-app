@@ -1,8 +1,37 @@
 # MORE+ App — Claude Code handover
 
-_Last updated 6 Oct 2026 — the "live site" rebuild (session_01A1qSyujH3KRMvV7KUMnkih). Earlier handover (25 Sep) is in git history._
+_Last updated 10 Dec 2026 — the 16 November prototype build went live in place of the October "live site" build._
 
-## What this is
+## Read this first — what is live (10 Dec 2026)
+
+**`main` and https://more-plus-app.onrender.com now carry the 16 Nov 2026 prototype build**, taken from the Drive working copy (`CORP - More+/MORE+ App (Rebuild)/index.html`, 16 Nov) with the changes below. Bridget chose this on 10 Dec for an investor pitch: it is the build with the Shop-the-Show player, 25 shows, and "The Edit" covers on Breakthroughs, and it matches the screens in the December decks.
+
+**The October "MORE+ Verified" build is not lost.** It is commit `ea3a483`, tagged `live-2026-10-07`. To put it back: `git revert <the 10 Dec commit>` and push, or redeploy that commit from the Render dashboard. Everything from "What this is" downwards in this file describes that October build (schemas, the 48 verified listings, its asset names) — keep it for when work returns to the verified data.
+
+### What the live build is
+- A **demo on sample data**, `noindex,nofollow`. Evidence scores (/100), star ratings, user counts, prices and the six tiers are illustrative. Many trial IDs are placeholders (`MORE-A1`, `PMID:HRT001` …) and brand names are the pre-correction ones (e.g. p1 "Vira Health"). **Do not present these numbers as real, and do not take the noindex off this build.**
+- `PRODUCTS` — 48. The 16 listings removed in October for weak evidence (list below) were removed from this build too on 10 Dec, with every reference to them (`CATEGORIES`, `SHOW_SHOP`, `STRAND_SHOP`, the "How MORE+ works" card). The "Personalised health" shelf category held only removed products and is gone.
+- `SHOWS` — 25 (17 with key art). Art is `assets/<img>.jpg` (16:9) and `assets/<img>-v.jpg` (2:3) — **no `show-` prefix** in this build. Preview loops exist for four: `CLIPS` in the script lists them.
+- `BREAKTHROUGHS` — 6, covers `assets/edit-b1…b6.jpg`.
+- Extra views the October build does not have: `partner`, `badge`, the "Client demo" panel and guided tour (`TOUR`). `localStorage` key is `moreplus.v2`.
+- The October build's `show-*.jpg` / `ep-*.jpg` and all 64 `prod-*.jpg` are still in `assets/` (unreferenced files are harmless and make a revert clean).
+
+### Changed on 10 Dec (on top of the 16 Nov file)
+1. Shows open **already playing** (`showModal` calls `plPlay` after 350 ms; clips are muted so browsers allow it). Shows without a clip use their key art instead of requesting a missing `.mp4`.
+2. The play button on the home carousel opens that show's player (`cfPlay`) — it used to show a "coming to the live build" toast.
+3. 16 products and their references removed; saved state pointing at a removed product is dropped on load (`ensure()`).
+4. `noindex`, canonical and link-preview tags added to `<head>`.
+5. Phone layout: the product card in the player is a slim bar under 640 px (it was clipped), the Watch → Understand → Shop → Prove row fits one line, the partner dashboard stacks under 820 px.
+6. Player timestamps past a minute read `1:17` (was `0:77`); slightly stronger top scrim so the show title reads over bright frames.
+
+The edit is scripted: `transform.py` in `~/Claude/Projects/More+/_site-build/` rebuilds this `index.html` from the 16 Nov Drive file.
+
+### Two builds — decide before the next change
+The Drive copy and this repo drifted apart between 7 Oct and 10 Dec because the 16 Nov rebuild was done in Drive and never pushed. **Edit here and push; treat the Drive folder as an archive.** The open product question is how to bring the October verified data (real study links, corrected brands, no invented numbers) into this build's interface.
+
+---
+
+## What this is (the October build, tag `live-2026-10-07`)
 
 The **MORE+** live site — "the trusted decision network for women's health". A static single-page app (`index.html`) plus `assets/`. No build step, no framework, no npm.
 `<meta name="robots" content="noindex,nofollow">` is still present on `index.html` pending Bridget's go-ahead to index; the four partner demo pages keep it permanently.
